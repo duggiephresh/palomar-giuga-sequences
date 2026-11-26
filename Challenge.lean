@@ -13,11 +13,12 @@ A *Giuga sequence* (Borwein–Borwein–Borwein–Girgensohn, "Giuga's conjectur
 (1996) 40–50) is a finite increasing sequence of integers `n₁ < … < nₘ` with `∑ 1/nᵢ − ∏ 1/nᵢ` a natural number,
 its *value*. Below, a sequence is a `Finset ℕ` of integers `> 1`.
 
-1. **An odd Giuga sequence** (BBBG 1996, Problem 3: "Find a Giuga sequence which consists of odd factors … only").
+1. **An odd Giuga sequence of 26 terms and value 1** (BBBG 1996, Problem 3: "Find a Giuga sequence which consists of
+   odd factors … only").
    Brenton–Joo (Fibonacci Quart. 33, 1995) also note that no such solution was known.
 2. **Brenton–Hill's equation (2) with `n₀ = 2`.** Pairwise-coprime integers `> 1` with `∑ 1/x + 1/∏ x = 2`.
    Brenton–Hill (Pacific J. Math. 133, 1988, p. 41): "no solution to (2) is known for n₀ > 1".
-3. **A Giuga sequence of value greater than 1** (BBBG 1996, Problem 7).
+3. **A Giuga sequence of value 2,** which answers BBBG 1996, Problem 7 ("value higher than 1").
 4. **Two distinct Giuga sequences with the same product** (BBBG 1996, Problem 8).
 -/
 
@@ -26,8 +27,8 @@ public section
 namespace GiugaSequences
 
 theorem odd_giuga_sequence :
-    ∃ S : Finset ℕ, 1 < S.card ∧ (∀ x ∈ S, Odd x ∧ 1 < x) ∧
-      ∃ v : ℕ, 0 < v ∧ (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = v := by
+    ∃ S : Finset ℕ, S.card = 26 ∧ (∀ x ∈ S, Odd x ∧ 1 < x) ∧
+      (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = 1 := by
   sorry
 
 theorem brentonHill_value_two :
@@ -35,15 +36,15 @@ theorem brentonHill_value_two :
       (∑ x ∈ S, (x : ℚ)⁻¹) + (∏ x ∈ S, (x : ℚ))⁻¹ = 2 := by
   sorry
 
-theorem giuga_value_gt_one :
+theorem giuga_value_two :
     ∃ T : Finset ℕ, (∀ x ∈ T, 1 < x) ∧
-      ∃ v : ℕ, 1 < v ∧ (∑ x ∈ T, (x : ℚ)⁻¹) - (∏ x ∈ T, (x : ℚ))⁻¹ = v := by
+      (∑ x ∈ T, (x : ℚ)⁻¹) - (∏ x ∈ T, (x : ℚ))⁻¹ = 2 := by
   sorry
 
 theorem giuga_same_product :
     ∃ T₁ T₂ : Finset ℕ, T₁ ≠ T₂ ∧ (∀ x ∈ T₁, 1 < x) ∧ (∀ x ∈ T₂, 1 < x) ∧
-      (∃ v : ℕ, 0 < v ∧ (∑ x ∈ T₁, (x : ℚ)⁻¹) - (∏ x ∈ T₁, (x : ℚ))⁻¹ = v) ∧
-      (∃ w : ℕ, 0 < w ∧ (∑ x ∈ T₂, (x : ℚ)⁻¹) - (∏ x ∈ T₂, (x : ℚ))⁻¹ = w) ∧
+      (∑ x ∈ T₁, (x : ℚ)⁻¹) - (∏ x ∈ T₁, (x : ℚ))⁻¹ = 1 ∧
+      (∑ x ∈ T₂, (x : ℚ)⁻¹) - (∏ x ∈ T₂, (x : ℚ))⁻¹ = 2 ∧
       ∏ x ∈ T₁, x = ∏ x ∈ T₂, x := by
   sorry
 

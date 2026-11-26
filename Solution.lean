@@ -2619,8 +2619,8 @@ theorem sol_identity :
 theorem odd_giuga_sequence :
     ∃ S : Finset ℕ, S.card = 26 ∧ (∀ x ∈ S, Odd x ∧ 1 < x) ∧
       (∀ x ∈ S, x ∣ (∏ y ∈ S.erase x, y) - 1) ∧
-      ∃ v : ℕ, 0 < v ∧ (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = v := by
-  refine ⟨sol.toFinset, ?_, ?_, ?_, 1, one_pos, ?_⟩
+      (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = 1 := by
+  refine ⟨sol.toFinset, ?_, ?_, ?_, ?_⟩
   · decide +kernel
   · intro x hx
     have h : ∀ x ∈ sol, x % 2 = 1 ∧ 1 < x := by decide +kernel
@@ -2657,29 +2657,29 @@ end GiugaOdd
 namespace GiugaSequences
 
 theorem odd_giuga_sequence :
-    ∃ S : Finset ℕ, 1 < S.card ∧ (∀ x ∈ S, Odd x ∧ 1 < x) ∧
-      ∃ v : ℕ, 0 < v ∧ (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = v := by
+    ∃ S : Finset ℕ, S.card = 26 ∧ (∀ x ∈ S, Odd x ∧ 1 < x) ∧
+      (∑ x ∈ S, (x : ℚ)⁻¹) - (∏ x ∈ S, (x : ℚ))⁻¹ = 1 := by
   obtain ⟨S, hc, ho, -, hv⟩ := GiugaOdd.odd_giuga_sequence
-  exact ⟨S, by omega, ho, hv⟩
+  exact ⟨S, hc, ho, hv⟩
 
 theorem brentonHill_value_two :
     ∃ S : Finset ℕ, (∀ x ∈ S, 1 < x) ∧ (S : Set ℕ).Pairwise Nat.Coprime ∧
       (∑ x ∈ S, (x : ℚ)⁻¹) + (∏ x ∈ S, (x : ℚ))⁻¹ = 2 :=
   Erdos307.ValueTwoSolution.brentonHill_value_two
 
-theorem giuga_value_gt_one :
+theorem giuga_value_two :
     ∃ T : Finset ℕ, (∀ x ∈ T, 1 < x) ∧
-      ∃ v : ℕ, 1 < v ∧ (∑ x ∈ T, (x : ℚ)⁻¹) - (∏ x ∈ T, (x : ℚ))⁻¹ = v := by
+      (∑ x ∈ T, (x : ℚ)⁻¹) - (∏ x ∈ T, (x : ℚ))⁻¹ = 2 := by
   obtain ⟨T, h1, h2⟩ := Erdos307.ValueTwoSolution.giuga_value_two
-  exact ⟨T, h1, 2, by norm_num, h2⟩
+  exact ⟨T, h1, by rw [h2]; norm_num⟩
 
 theorem giuga_same_product :
     ∃ T₁ T₂ : Finset ℕ, T₁ ≠ T₂ ∧ (∀ x ∈ T₁, 1 < x) ∧ (∀ x ∈ T₂, 1 < x) ∧
-      (∃ v : ℕ, 0 < v ∧ (∑ x ∈ T₁, (x : ℚ)⁻¹) - (∏ x ∈ T₁, (x : ℚ))⁻¹ = v) ∧
-      (∃ w : ℕ, 0 < w ∧ (∑ x ∈ T₂, (x : ℚ)⁻¹) - (∏ x ∈ T₂, (x : ℚ))⁻¹ = w) ∧
+      (∑ x ∈ T₁, (x : ℚ)⁻¹) - (∏ x ∈ T₁, (x : ℚ))⁻¹ = 1 ∧
+      (∑ x ∈ T₂, (x : ℚ)⁻¹) - (∏ x ∈ T₂, (x : ℚ))⁻¹ = 2 ∧
       ∏ x ∈ T₁, x = ∏ x ∈ T₂, x := by
   obtain ⟨T₁, T₂, hne, ⟨a₁, b₁⟩, ⟨a₂, b₂⟩, hp⟩ := Erdos307.ValueTwoSolution.giuga_same_product
-  exact ⟨T₁, T₂, hne, a₁, a₂, ⟨1, one_pos, b₁⟩, ⟨2, two_pos, b₂⟩, hp⟩
+  exact ⟨T₁, T₂, hne, a₁, a₂, by rw [b₁]; norm_num, by rw [b₂]; norm_num, hp⟩
 
 end GiugaSequences
 
