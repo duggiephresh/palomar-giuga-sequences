@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GiugaSequences.odd_giuga_sequence",
+    "GiugaSequences.brentonHill_value_two",
+    "GiugaSequences.giuga_value_gt_one",
+    "GiugaSequences.giuga_same_product"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
