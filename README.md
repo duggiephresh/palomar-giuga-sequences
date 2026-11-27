@@ -2,7 +2,8 @@
 
 Machine-checked answers to three open questions about **Giuga sequences**, and to one about a closely related
 equation of Brenton and Hill. Every statement is proved in Lean 4 with Mathlib, uses only the standard axioms, and
-has no `sorry` or `native_decide`. This repository is the package submitted to the
+has no `sorry` or `native_decide`. Registered as
+[PALOMAR-2026-11-27-000035](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000035) in the
 [Palomar registry](https://palomar-registry.org/).
 
 ## What a Giuga sequence is
